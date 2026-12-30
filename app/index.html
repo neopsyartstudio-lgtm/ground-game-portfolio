@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-commerce & Social Content Assistant — Concept Tool</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #121216;
+      --surface-2: #191920;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #9a9aa6;
+      --accent: #00f0ff;
+      --accent-2: #b433ff;
+      --ok: #22c55e;
+      --radius: 14px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 85% 10%, rgba(180, 51, 255, 0.08), transparent 32%),
+                  radial-gradient(circle at 10% 15%, rgba(0, 240, 255, 0.07), transparent 28%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .concept-bar {
+      background: rgba(0, 240, 255, 0.07);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    textarea { resize: vertical; min-height: 78px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), #00b8d4);
+      color: #050507;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.28); }
+    .btn-ok {
+      border-color: var(--ok) !important;
+      color: var(--ok) !important;
+    }
+
+    .outputs {
+      display: grid;
+      gap: 16px;
+    }
+    .output-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .output-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .output-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    pre, .output-text {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .ad-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ad-box strong {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ad-box p {
+      font-size: 13px;
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .ad-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    NIEOFICJALNY KONCEPT REKRUTACYJNY / INTERNAL TOOL DEMO — AI Creative Specialist
+  </div>
+
+  <div class="container">
+    <header>
+      <span class="tag">Automatyzacja e-commerce &amp; contentu</span>
+      <h1>E-commerce &amp; Social Content Assistant</h1>
+      <p>
+        Lekkie narzędzie operacyjne pokazujące, jak z kilku surowych danych o produkcie wygenerować w jednym przebiegu opis do sklepu, 3 warianty copy reklamowego oraz paczkę JSON do dalszego przepływu.
+      </p>
+    </header>
+
+    <div class="layout">
+      <!-- INPUTS -->
+      <section class="panel">
+        <h2>Dane produktu</h2>
+
+        <div class="preset-row">
+          <button class="preset-btn" type="button" onclick="loadPreset('rashguard')">Preset: Rashguard BJJ</button>
+          <button class="preset-btn" type="button" onclick="loadPreset('gloves')">Preset: Rękawice</button>
+          <button class="preset-btn" type="button" onclick="loadPreset('shins')">Preset: Ochraniacze</button>
+        </div>
+
+        <form id="genForm">
+          <div class="form-group">
+            <label for="name">Nazwa produktu</label>
+            <input id="name" type="text" required value="Rashguard Bushido 4.0 (krótki rękaw)" />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategoria</label>
+            <select id="category">
+              <option value="BJJ / No-Gi">BJJ / No-Gi</option>
+              <option value="MMA / Grappling">MMA / Grappling</option>
+              <option value="Boks / Kickboxing / Muay Thai">Boks / Kickboxing / Muay Thai</option>
+              <option value="Lifestyle / Streetwear">Lifestyle / Streetwear</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="price">Cena (opcjonalnie)</label>
+            <input id="price" type="text" value="179,99 zł" />
+          </div>
+
+          <div class="form-group">
+            <label for="features">Kluczowe cechy (każda w nowej linii lub po przecinku)</label>
+            <textarea id="features" required>dopasowany krój kompresyjny
+szybkoschnący materiał termoaktywny
+płaskie szwy ograniczające otarcia
+trwały nadruk sublimacyjny</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="audience">Grupa docelowa / ton</label>
+            <input id="audience" type="text" value="zawodnicy i trenujący No-Gi / MMA, styl konkretny i sportowy" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Generuj paczkę contentu</button>
+        </form>
+      </section>
+
+      <!-- OUTPUTS -->
+      <section class="outputs">
+        <div class="toolbar">
+          <button class="btn btn-ghost" type="button" onclick="downloadJSON()">Eksportuj JSON</button>
+          <button class="btn btn-ghost" type="button" id="copyAllBtn" onclick="copyAll()">Kopiuj całość</button>
+        </div>
+
+        <div class="output-card">
+          <div class="output-head">
+            <span class="output-title">1. Opis produktu (E-commerce / SEO)</span>
+            <button class="btn btn-ghost" type="button" onclick="copyText('outDesc', this)">Kopiuj</button>
+          </div>
+          <div class="output-text" id="outDesc"></div>
+        </div>
+
+        <div class="output-card">
+          <div class="output-head">
+            <span class="output-title">2. 3 warianty copy (Social / Ads)</span>
+          </div>
+          <div class="ad-grid">
+            <div class="ad-box">
+              <strong>Rolka / TikTok (Hook + CTA)</strong>
+              <p id="adReel"></p>
+              <button class="btn btn-ghost" type="button" onclick="copyText('adReel', this)">Kopiuj</button>
+            </div>
+            <div class="ad-box">
+              <strong>Post / Karuzela</strong>
+              <p id="adPost"></p>
+              <button class="btn btn-ghost" type="button" onclick="copyText('adPost', this)">Kopiuj</button>
+            </div>
+            <div class="ad-box">
+              <strong>Krótka reklama (Performance)</strong>
+              <p id="adPerf"></p>
+              <button class="btn btn-ghost" type="button" onclick="copyText('adPerf', this)">Kopiuj</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-card">
+          <div class="output-head">
+            <span class="output-title">3. Podgląd JSON (gotowy pod dalszą automatyzację)</span>
+            <button class="btn btn-ghost" type="button" onclick="copyText('outJson', this)">Kopiuj JSON</button>
+          </div>
+          <pre id="outJson"></pre>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Demo narzędzia wewnętrznego — bez zewnętrznych kluczy API (w pełni lokalne).</span>
+      <span>Gotowe do rozbudowy o połączenie z API LLM / arkuszem / eksportem CSV.</span>
+    </footer>
+  </div>
+
+  <script>
+    const presets = {
+      rashguard: {
+        name: "Rashguard Bushido 4.0 (krótki rękaw)",
+        category: "BJJ / No-Gi",
+        price: "179,99 zł",
+        features: "dopasowany krój kompresyjny\nszybkoschnący materiał termoaktywny\npłaskie szwy ograniczające otarcia\ntrwały nadruk sublimacyjny",
+        audience: "zawodnicy i trenujący No-Gi / MMA, styl konkretny i sportowy"
+      },
+      gloves: {
+        name: "Rękawice bokserskie Prime",
+        category: "Boks / Kickboxing / Muay Thai",
+        price: "249,99 zł",
+        features: "stabilizacja nadgarstka szerokim rzepem\nwielowarstwowa pianka amortyzująca\nwyprofilowany kciuk i wentylacja dłoni\nodporna powłoka do pracy na worku i tarczach",
+        audience: "osoby trenujące boks i kickboxing regularnie (worek, tarcze, sparingi)"
+      },
+      shins: {
+        name: "Lekkie ochraniacze na piszczele Samurai Shadow",
+        category: "Boks / Kickboxing / Muay Thai",
+        price: "209,99 zł",
+        features: "lekka ergonomiczna konstrukcja\ndobre trzymanie na nodze bez przekręcania\nosłona piszczela i podbicia stopy\nwyrazista ciemna grafika",
+        audience: "fighterzy muay thai, kickboxingu i MMA szukający lekkości i wygody"
+      }
+    };
+
+    let lastPayload = {};
+
+    function loadPreset(key) {
+      const p = presets[key];
+      document.getElementById("name").value = p.name;
+      document.getElementById("category").value = p.category;
+      document.getElementById("price").value = p.price;
+      document.getElementById("features").value = p.features;
+      document.getElementById("audience").value = p.audience;
+      generate();
+    }
+
+    function parseFeatures(raw) {
+      return raw
+        .split(/\n|,/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function generate() {
+      const name = document.getElementById("name").value.trim();
+      const category = document.getElementById("category").value;
+      const price = document.getElementById("price").value.trim();
+      const features = parseFeatures(document.getElementById("features").value);
+      const audience = document.getElementById("audience").value.trim();
+
+      const bullets = features.map(f => `• ${f.charAt(0).toUpperCase() + f.slice(1)}`).join("\n");
+      const firstFeature = features[0] || "wytrzymałe wykonanie";
+      const secondFeature = features[1] || "wygoda podczas intensywnych rund";
+
+      const description =
+`${name} — sprzęt zaprojektowany pod realny trening w kategorii ${category}.
+
+Jeśli szukasz rozwiązania, które wytrzyma regularne sesje i nie przeszkadza w ruchu, ten model łączy funkcjonalność z czystym, sportowym wyglądem.
+
+Najważniejsze cechy:
+${bullets}
+
+Dla kogo: ${audience}.${price ? `\nCena katalogowa: ${price}` : ""}`;
+
+      const adReel =
+`HOOK (0–2 s): "Na macie i w stójce sprzęt ma pracować z Tobą, a nie przeciwko Tobie."
+TREŚĆ: Sprawdź ${name} — ${firstFeature} i ${secondFeature}.
+CTA: Zobacz szczegóły i warianty w sklepie${price ? ` (${price})` : ""}.`;
+
+      const adPost =
+`${name} | ${category}
+
+Nie kombinuj przed kolejnym treningiem. Postaw na detale, które robią różnicę po trzeciej rundzie:
+${bullets}
+
+Gotowy na następną sesję? Link w bio / opisie.`;
+
+      const adPerf =
+`${name} — gotowe na intensywny trening.
+✓ ${firstFeature}
+✓ ${secondFeature}
+${price ? `Cena: ${price}. ` : ""}Zamów online i sprawdź pełną rozmiarówkę.`;
+
+      lastPayload = {
+        product: { name, category, price, audience, features },
+        generated_at: new Date().toISOString(),
+        outputs: {
+          ecommerce_description: description,
+          social_ads: {
+            reel_script: adReel,
+            post_carousel: adPost,
+            performance_ad: adPerf
+          }
+        }
+      };
+
+      document.getElementById("outDesc").textContent = description;
+      document.getElementById("adReel").textContent = adReel;
+      document.getElementById("adPost").textContent = adPost;
+      document.getElementById("adPerf").textContent = adPerf;
+      document.getElementById("outJson").textContent = JSON.stringify(lastPayload, null, 2);
+    }
+
+    function flashBtn(btn, label) {
+      const old = btn.textContent;
+      btn.textContent = label;
+      btn.classList.add("btn-ok");
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove("btn-ok");
+      }, 1200);
+    }
+
+    function copyText(elId, btn) {
+      const txt = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(txt).then(() => flashBtn(btn, "Skopiowano"));
+    }
+
+    function copyAll() {
+      const all = [
+        "=== OPIS E-COMMERCE ===\n" + document.getElementById("outDesc").textContent,
+        "=== ROLKA / TIKTOK ===\n" + document.getElementById("adReel").textContent,
+        "=== POST / KARUZELA ===\n" + document.getElementById("adPost").textContent,
+        "=== REKLAMA PERFORMANCE ===\n" + document.getElementById("adPerf").textContent
+      ].join("\n\n");
+      navigator.clipboard.writeText(all).then(() => flashBtn(document.getElementById("copyAllBtn"), "Skopiowano całość"));
+    }
+
+    function downloadJSON() {
+      const blob = new Blob([JSON.stringify(lastPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "content-pack.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("genForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      generate();
+    });
+
+    generate();
+  </script>
+</body>
+</html>
